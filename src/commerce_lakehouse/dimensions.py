@@ -9,6 +9,8 @@ from pyspark.sql import Column, DataFrame
 from pyspark.sql import functions as F
 from pyspark.sql.types import DecimalType, StringType
 
+from commerce_lakehouse.text_normalization import normalized_text
+
 
 class DimensionQualityError(RuntimeError):
     """A dimension input violates a mandatory data quality rule."""
@@ -48,12 +50,6 @@ def _require_string_fields(raw: DataFrame, fields: tuple[str, ...]) -> None:
             raise DimensionQualityError(f"{field}: expected Bronze STRING input")
 
 
-def _normalized_text(field: str) -> Column:
-    """Trim boundary whitespace, preserving interior characters and case."""
-    trimmed = F.regexp_replace(F.col(field), r"(?U)^\s+|\s+$", "")
-    return F.when(trimmed != "", trimmed).alias(field)
-
-
 def _any_violation(condition: Column, alias: str) -> Column:
     """Summarize a Boolean quality condition without collecting raw rows."""
     return F.max(F.when(condition, 1).otherwise(0)).alias(alias)
@@ -66,7 +62,7 @@ def build_customer_dimension(raw: DataFrame) -> DataFrame:
     fail closed. The customer display name is not a business key.
     """
     _require_string_fields(raw, _CUSTOMER_COLUMNS)
-    clean = raw.select(*[_normalized_text(name) for name in _CUSTOMER_COLUMNS])
+    clean = raw.select(*[normalized_text(name) for name in _CUSTOMER_COLUMNS])
 
     # One compact quality summary over the normalized key counts. Never
     # materialize duplicate keys or raw names in the application logs.
@@ -109,7 +105,7 @@ def build_product_dimension(raw: DataFrame) -> DataFrame:
     non-null values, keeping aggregation state bounded per product key.
     """
     _require_string_fields(raw, _PRODUCT_COLUMNS)
-    clean = raw.select(*[_normalized_text(name) for name in _PRODUCT_COLUMNS])
+    clean = raw.select(*[normalized_text(name) for name in _PRODUCT_COLUMNS])
 
     # Validate both lexical scale and decimal representability. A cast alone
     # could round excess fractional digits. try_cast avoids ANSI overflow

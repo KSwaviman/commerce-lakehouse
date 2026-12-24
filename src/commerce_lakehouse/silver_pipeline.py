@@ -29,6 +29,7 @@ from commerce_lakehouse.dimensions import (
 )
 from commerce_lakehouse.orders import enrich_order_lines, normalize_order_lines
 from commerce_lakehouse.schemas import CUSTOMERS, ORDERS, PRODUCTS, SOURCE_CONTRACTS
+from commerce_lakehouse.text_normalization import invalid_text_count
 
 logger = logging.getLogger(__name__)
 
@@ -146,12 +147,19 @@ def prepare_silver(spark: SparkSession, config: PipelineConfig) -> PreparedSilve
     products = build_product_dimension(raw[PRODUCTS.bronze_table])
     typed_orders = normalize_order_lines(raw[ORDERS.bronze_table])
     fact = enrich_order_lines(typed_orders, customers, products)
-    c = customers.agg(F.count("*"), F.countDistinct("customer_id")).first()
+    c = customers.agg(
+        F.count("*"), F.countDistinct("customer_id"), invalid_text_count(customers)
+    ).first()
     p = products.agg(
-        F.count("*"), F.countDistinct("product_id"), F.sum("source_record_count")
+        F.count("*"), F.countDistinct("product_id"), F.sum("source_record_count"),
+        invalid_text_count(products)
     ).first()
     o = typed_orders.agg(F.count("*"), F.sum("profit")).first()
-    f = fact.agg(F.count("*"), F.countDistinct("row_id"), F.sum("profit")).first()
+    f = fact.agg(
+        F.count("*"), F.countDistinct("row_id"), F.sum("profit"), invalid_text_count(fact)
+    ).first()
+    if c[2] or p[3] or f[3]:
+        raise SilverPublicationError("Silver: non-normalized text remains before publication")
     if c[0] != c[1] or c[0] != source_counts[CUSTOMERS.bronze_table]:
         raise SilverPublicationError("customer grain/count reconciliation failed")
     if p[0] != p[1] or p[2] != source_counts[PRODUCTS.bronze_table]:
@@ -195,7 +203,10 @@ def reconcile_table(actual: DataFrame, expected: DataFrame, count: int, name: st
 
 def _publish(spark, name, expected, count):
     expected.write.format("delta").mode("overwrite").saveAsTable(name)
-    reconcile_table(spark.table(name), expected, count, name)
+    actual = spark.table(name)
+    reconcile_table(actual, expected, count, name)
+    if actual.agg(invalid_text_count(actual)).first()[0]:
+        raise SilverPublicationError(f"{name}: non-normalized text remains after publication")
 
 
 def run_silver(spark: SparkSession, config: PipelineConfig) -> SilverRunResult:

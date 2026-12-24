@@ -273,3 +273,32 @@ def test_bronze_missing_file_audit_is_rejected(audited_bronze):
     spark.table.side_effect = tables.__getitem__
     with pytest.raises(pipeline.SilverPublicationError, match="three file"):
         pipeline.verified_bronze(spark, CONFIG)
+
+
+def test_silver_preflight_rejects_residual_dimension_whitespace(audited_bronze):
+    spark = Mock()
+    spark.table.side_effect = audited_bronze.__getitem__
+    original = pipeline.build_customer_dimension
+
+    def residual(raw):
+        return original(raw).withColumn("customer_name", F.lit("   Example"))
+
+    with (
+        patch(f"{MODULE}.build_customer_dimension", side_effect=residual),
+        pytest.raises(pipeline.SilverPublicationError, match="non-normalized text"),
+    ):
+        pipeline.prepare_silver(spark, CONFIG)
+
+
+def test_silver_postpublication_rejects_residual_text(spark):
+    # Exact target-to-expected reconciliation can pass if BOTH contain the
+    # same defect. Canonical representation is an additional independent gate.
+    bad = spark.createDataFrame([("   Example",)], "customer_name string")
+    mock = Mock()
+    mock.table.return_value = bad
+    with (
+        patch(f"{MODULE}.reconcile_table") as reconcile,
+        pytest.raises(pipeline.SilverPublicationError, match="after publication"),
+    ):
+        pipeline._publish(mock, "test", Mock(), 1)
+    reconcile.assert_called_once()

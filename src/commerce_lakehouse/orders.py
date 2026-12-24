@@ -8,6 +8,7 @@ from pyspark.sql import Column, DataFrame
 from pyspark.sql import functions as F
 
 from commerce_lakehouse.schemas import ORDERS
+from commerce_lakehouse.text_normalization import normalized_text
 
 
 class OrderQualityError(RuntimeError):
@@ -46,11 +47,6 @@ def _require_types(frame: DataFrame, required: dict[str, str]) -> None:
             raise OrderQualityError(f"{field}: expected {expected} input")
 
 
-def _normalized_text(name: str) -> Column:
-    trimmed = F.regexp_replace(F.col(name), r"(?U)^\s+|\s+$", "")
-    return F.when(trimmed != "", trimmed).alias(name)
-
-
 def _positive_integer(name: str, dtype: str) -> Column:
     value = F.col(name)
     parsed = value.try_cast(dtype)
@@ -84,7 +80,7 @@ def normalize_order_lines(raw: DataFrame) -> DataFrame:
     snapshot. All financial processing uses fixed-point decimal expressions.
     """
     _require_types(raw, dict.fromkeys(ORDERS.bronze_columns, "string"))
-    clean = raw.select(*[_normalized_text(name) for name in ORDERS.bronze_columns])
+    clean = raw.select(*[normalized_text(name) for name in ORDERS.bronze_columns])
 
     price = _fixed_decimal("price", "decimal(20,2)", 2)
     discount = _fixed_decimal("discount", "decimal(18,9)", 9)
@@ -138,7 +134,7 @@ def _validated_lookup(
     """Project a normalized dimension and verify its many-to-one join contract."""
     _require_types(frame, dict.fromkeys(fields, "string"))
     key = fields[0]
-    clean = frame.select(*[_normalized_text(field) for field in fields])
+    clean = frame.select(*[normalized_text(field) for field in fields])
     quality = clean.agg(
         F.count("*").alias("rows"),
         F.countDistinct(key).alias("distinct_ids"),
