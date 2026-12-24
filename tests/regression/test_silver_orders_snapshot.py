@@ -16,6 +16,7 @@ import pytest
 from pyspark.sql import functions as F
 from pyspark.sql.types import StringType, StructField, StructType
 
+from commerce_lakehouse.aggregation import build_profit_aggregate
 from commerce_lakehouse.dimensions import (
     build_customer_dimension,
     build_product_dimension,
@@ -204,3 +205,62 @@ def test_fact_calendar_year_control_totals(fact):
         (2016, 2587, Decimal("65073.23")),
         (2017, 3312, Decimal("111084.96")),
     ]
+
+
+@pytest.fixture(scope="module")
+def gold_aggregate(fact):
+    result = build_profit_aggregate(fact).cache()
+    try:
+        yield result
+    finally:
+        result.unpersist()
+
+
+def test_gold_matches_independent_source_group_oracle(gold_aggregate, source_root, customer_rows):
+    # Group the independently parsed source oracle, not the actual Silver fact.
+    # Include all groups and both measures, and keep source identities private.
+    expected = {}
+    for row in _fact_oracle(source_root, customer_rows).values():
+        key = (
+            row["order_year"], row["product_category"],
+            row["product_subcategory"], row["customer_id"],
+        )
+        name, profit, count = expected.get(key, (row["customer_name"], Decimal("0.00"), 0))
+        expected[key] = (name, profit + row["profit"], count + 1)
+
+    actual = {}
+    rows = gold_aggregate.collect()
+    for row in rows:
+        key = (row.order_year, row.product_category, row.product_subcategory, row.customer_id)
+        actual[key] = (row.customer_name, row.total_profit, row.order_line_count)
+    assert len(actual) == len(rows), "Duplicate Gold grain"
+    matched = actual == expected
+    assert matched, "Gold differs from independent source aggregation oracle"
+
+
+def test_gold_snapshot_grain_and_control_totals(gold_aggregate):
+    stats = gold_aggregate.agg(
+        F.count("*"),
+        F.sum("order_line_count"),
+        F.sum("total_profit"),
+    ).first()
+    assert tuple(stats) == (8129, 9994, Decimal("278417.03"))
+
+
+def test_gold_annual_and_unknown_control_totals(gold_aggregate):
+    annual = (
+        gold_aggregate.groupBy("order_year")
+        .agg(F.sum("order_line_count"), F.sum("total_profit"))
+        .orderBy("order_year")
+        .collect()
+    )
+    assert [tuple(row) for row in annual] == [
+        (2014, 1993, Decimal("39185.75")),
+        (2015, 2102, Decimal("63073.09")),
+        (2016, 2587, Decimal("65073.23")),
+        (2017, 3312, Decimal("111084.96")),
+    ]
+    unknown = gold_aggregate.where(
+        (F.col("product_category") == "Unknown") | (F.col("product_subcategory") == "Unknown")
+    ).agg(F.sum("order_line_count"), F.sum("total_profit")).first()
+    assert tuple(unknown) == (204, Decimal("1999.23"))
