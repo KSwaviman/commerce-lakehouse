@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+
+# Testing and code quality
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Source datasets
+data/
+Customer.xlsx
+Products.csv
+Orders.json
+
+# Credentials
+.env
+.env.*
+!.env.example
+.databrickscfg
+*.pem
+*.key
+
+# Databricks
+.databricks/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
