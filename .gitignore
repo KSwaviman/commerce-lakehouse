@@ -34,3 +34,12 @@ Orders.json
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local Spark runtime artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Generated test artifacts
+test-results/
+.coverage.*
