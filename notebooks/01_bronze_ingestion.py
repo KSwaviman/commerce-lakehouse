@@ -1,7 +1,6 @@
 # Databricks notebook source
 # ruff: noqa: F821, E402
-# MAGIC %md
-# MAGIC # 01 — Bronze snapshot ingestion
+# 01 — Bronze snapshot ingestion
 
 # COMMAND ----------
 import sys

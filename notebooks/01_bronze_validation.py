@@ -1,7 +1,6 @@
 # Databricks notebook source
 # ruff: noqa: F821, E402
-# MAGIC %md
-# MAGIC # Bronze cloud integration checks
+# Bronze cloud integration checks
 
 # COMMAND ----------
 import sys

@@ -1,7 +1,6 @@
 # Databricks notebook source
 # ruff: noqa: F821, E402
-# MAGIC %md
-# MAGIC # 00 — Provision Commerce Lakehouse
+# 00 — Provision Commerce Lakehouse
 
 # COMMAND ----------
 import sys
