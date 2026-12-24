@@ -33,3 +33,24 @@ review summary; never commit raw data-bearing logs.
 
 Branch protection (requiring the CI status before merge) is configured in GitHub,
 not by the workflow itself.
+
+## Bronze cloud acceptance - 2026-12-24
+
+- First run: 15d0e5d9-1a8b-4d9c-b842-fce46c2709f7
+- Second run: 23f4b068-516d-4591-a605-4fd1563b3196
+- Cloud integration checks: 19/19 passed on both executions.
+- Customer records: 793
+- Product records: 1851
+- Order records: 9994
+- Total source records: 12638
+- Exact order profit control total: 278417.03
+- Repeat execution: passed without duplicate records.
+- Local unit tests: 80 passed.
+- Local regression tests: 3 passed.
+- Unit test line coverage: 92%.
+- Ruff: passed.
+- GitHub Actions runs #1 and #2: successful.
+- Bronze acceptance: passed.
+
+This acceptance record supersedes the earlier pending cloud validation status.
+
