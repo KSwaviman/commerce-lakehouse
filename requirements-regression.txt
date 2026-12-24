@@ -1,0 +1,2 @@
+# Optional private snapshot test adapter/oracle only; not a production dependency.
+openpyxl==3.1.5
