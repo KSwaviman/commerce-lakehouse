@@ -36,6 +36,7 @@ from commerce_lakehouse.silver_pipeline import (
     SILVER_TABLES,
     latest_successful_run,
 )
+from commerce_lakehouse.text_normalization import invalid_text_count
 
 # Verify a current, complete audited publication rather than older partial data.
 bronze_run = latest_successful_run(spark, config, "bronze")
@@ -129,6 +130,8 @@ check([tuple(row) for row in annual.collect()] == [
 # aggregation. All business columns (including nulls) contribute to the digest.
 for name, frame in tables.items():
     check(frame.count() == expected_counts[name], f"{name}: exact snapshot count")
+    check(frame.agg(invalid_text_count(frame)).first()[0] == 0,
+          f"{name}: canonical string representation")
     row_hash = F.sha2(
         F.to_json(F.struct(*[F.col(c) for c in frame.columns]),
                   options={"ignoreNullFields": "false"}), 256

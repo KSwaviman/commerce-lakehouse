@@ -1,7 +1,9 @@
 """Exact signed profit aggregation at the contracted Gold business grain."""
 
-from pyspark.sql import Column, DataFrame
+from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
+
+from commerce_lakehouse.text_normalization import invalid_text
 
 
 class AggregationQualityError(RuntimeError):
@@ -29,21 +31,14 @@ def _require_fact_schema(fact: DataFrame) -> None:
             raise AggregationQualityError(f"{name}: expected {expected} input")
 
 
-def _invalid_text(name: str, *, nullable: bool = False) -> Column:
-    value = F.col(name)
-    trimmed = F.regexp_replace(value, r"(?U)^\s+|\s+$", "")
-    invalid = (trimmed == "") | (trimmed != value)
-    return invalid if nullable else value.isNull() | invalid
-
-
 def _validate_fact(fact: DataFrame) -> None:
     invalid = {
         "row_id": F.col("row_id").isNull() | (F.col("row_id") <= 0),
         "order_year": F.col("order_year").isNull() | ~F.col("order_year").between(1, 9999),
-        "product_category": _invalid_text("product_category"),
-        "product_subcategory": _invalid_text("product_subcategory"),
-        "customer_id": _invalid_text("customer_id"),
-        "customer_name": _invalid_text("customer_name", nullable=True),
+        "product_category": invalid_text("product_category"),
+        "product_subcategory": invalid_text("product_subcategory"),
+        "customer_id": invalid_text("customer_id"),
+        "customer_name": invalid_text("customer_name", nullable=True),
         "profit": F.col("profit").isNull(),
     }
     # Return only aggregate indicators, never customer names or fact rows.
