@@ -1,0 +1,20 @@
+{
+  "Customer.xlsx": {
+    "sha256": "5ed8043a259c82ac90c39604ec3bd95f6539fe01105b1b4934ff204835aad72e",
+    "bytes": 89424,
+    "rows": 793,
+    "row_multiset_sha256": "2a99e2a72e0a385603ec0a96b260098e840d8427658c2e0a02d51f34ef133bf4"
+  },
+  "Products.csv": {
+    "sha256": "b2e340e84d48b538cf8c7688f19c18074773ff8696a9bc9fa1504d4fdb0c0ab0",
+    "bytes": 173396,
+    "rows": 1851,
+    "row_multiset_sha256": "5f1f128e227dd944f6eae1295ea461aa73c0fc239e6b30637851666755f7d0e2"
+  },
+  "Orders.json": {
+    "sha256": "4a903c232aa5155ebd127aedd4199edb412c29bcc704027f2b8bdb241afdfc28",
+    "bytes": 3045599,
+    "rows": 9994,
+    "row_multiset_sha256": "a27120cc080093fbc35d7a13759f29647637c590aec5b7b0e0be139c62991c5b"
+  }
+}
