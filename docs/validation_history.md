@@ -54,3 +54,6 @@ not by the workflow itself.
 
 This acceptance record supersedes the earlier pending cloud validation status.
 
+## Gold closeout — 24 December 2026
+
+Gold aggregation and publication accepted: all nine cloud checks passed, 8,129 groups / 9,994 order lines / 278,417.03 exact total profit. Gold fingerprint matched on repeat execution as confirmed by the user. Final supplied run IDs and detailed test evidence are in [Gold cloud acceptance](gold_cloud_acceptance.md). Prior pending statuses are historical; Task 5 is still pending.

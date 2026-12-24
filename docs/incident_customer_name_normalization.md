@@ -77,3 +77,7 @@ as described in the Gold cloud runbook.
 - The unrelated pytest plugin deprecation warning did not fail tests.
 - Databricks repair execution remains pending; local tests do not prove
   that the cloud runtime discrepancy is resolved.
+
+## Gold closeout — 24 December 2026
+
+Status: resolved in the reported cloud recovery sequence. Corrected Silver run ba592351-531d-400e-a8d0-49844e03b05d references unchanged Bronze run 23f4b068-516d-4591-a605-4fd1563b3196. Gold passed all nine integration gates and the repeat fingerprint matched. See [Gold cloud acceptance](gold_cloud_acceptance.md). Retain the original failure audit and the uncertainty about the exact runtime cause.

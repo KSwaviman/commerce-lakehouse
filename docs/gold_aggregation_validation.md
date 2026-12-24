@@ -75,3 +75,7 @@ Linux, Python 3.12, local Spark 4.2.0:
   the high-magnitude exact-decimal test covers widening, not true overflow.
 - A pre-existing pytest plugin deprecation warning did not fail either suite.
 - Windows GREEN, GitHub Actions and Databricks Gold execution are pending.
+
+## Gold closeout — 24 December 2026
+
+Windows GREEN and CI passed at c009a43 (244 unit cases, 12 private regressions, Ruff); later managed Gold cloud acceptance passed all nine gates after normalization recovery. See [Gold cloud acceptance](gold_cloud_acceptance.md) for exact run evidence and the reported repeat-content comparison.

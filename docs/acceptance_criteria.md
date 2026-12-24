@@ -36,3 +36,7 @@ Status: planned; source measurements independently verified. All implementation 
 Infrastructure setup uses administrative SQL or supported catalog operations as needed, not SQL business transformations for tasks 1–4.
 
 Refer to [source data quality findings](data_quality_findings.md) for independent annual and category benchmarks. The expected snapshot metrics belong in regression fixtures (not hardcoded in production transformation functions). The actual result table, actual test count and coverage percentage will be recorded only after execution.
+
+## Gold closeout — 24 December 2026
+
+Gold AC-08 accepted (8,129 groups, 9,994 order lines, 278,417.03 exact profit). Gold repeat-content comparison for AC-10 accepted on the supplied snapshot; regression and broader end-to-end gates are separately tracked. See [Gold cloud acceptance](gold_cloud_acceptance.md). Task 5 AC-09 and final project closeout remain pending.

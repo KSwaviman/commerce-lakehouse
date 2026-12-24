@@ -86,3 +86,7 @@ The expected cumulative unit count is 276. Existing 244 unit tests and
 increment is to be executed by CI. The local publication tests use real
 Spark DataFrames for lineage/reconciliation and mocked table writes;
 actual Unity Catalog and Delta behavior requires cloud acceptance.
+
+## Gold closeout — 24 December 2026
+
+The recovery and Gold publication acceptance were executed, with nine passing cloud gates and a matching repeat-run fingerprint reported. See [Gold cloud acceptance](gold_cloud_acceptance.md) for the observed lineage and controls. Earlier pending entries describe the pre-run state.
