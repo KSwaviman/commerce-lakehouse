@@ -109,3 +109,7 @@ A future merged revision is deployed by explicitly updating the existing
 job's Git commit and comparing settings, not by creating an additional
 job or changing the user's Git folder. Document the deployed commit
 with end-to-end evidence before final project acceptance.
+
+## Orchestration closeout — 25 December 2026
+
+Actual final gate count is 50 per run (19 Bronze, 14 Silver, 9 Gold, 8 SQL), superseding the earlier estimate of 47. Both executions succeeded and all eight fingerprints matched. See [Orchestration cloud acceptance](orchestration_cloud_acceptance.md).

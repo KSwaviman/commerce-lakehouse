@@ -61,3 +61,7 @@ Gold aggregation and publication accepted: all nine cloud checks passed, 8,129 g
 ## SQL closeout — 25 December 2026
 
 SQL RED checkpoint 027cebe: 21 intentional failures; Ruff passed. Windows GREEN checkpoint dbe06e9: 326 unit tests and 17 private regression tests passed, 95% overall and 96% SQL module line coverage; Ruff and CI passed as reported. Cloud adapter checkpoint b413efb: 13 author-side targeted tests passed, 100% adapter line coverage; 339 total unit cases collected and CI passed as reported. Databricks reporting passed eight checks on both runs; all four fingerprints and three upstream IDs matched. See [SQL cloud acceptance](sql_cloud_acceptance.md). AC-09 is accepted. End-to-end orchestration and final acceptance remain pending.
+
+## Orchestration closeout — 25 December 2026
+
+Orchestration RED 8ddc535 / GREEN caee65c: 18 targeted tests passed, 97% generator line coverage, 357 total unit cases collected, CI passed as reported. Two full cloud runs passed 50 checks each and all eight business fingerprints matched. See [Orchestration cloud acceptance](orchestration_cloud_acceptance.md).

@@ -44,3 +44,7 @@ Gold AC-08 accepted (8,129 groups, 9,994 order lines, 278,417.03 exact profit). 
 ## SQL closeout — 25 December 2026
 
 AC-09 accepted: all four Spark SQL reports independently reconcile, with 4 / 16 / 793 / 2,499 rows respectively and 278,417.03 profit in each report. The actual reporting notebook is notebooks/06_sql_reporting.py (supersedes the planned 05 path above). Reporting repeatability under AC-10 accepted on the unchanged snapshot; whole-pipeline repeatability and AC-12–14 final acceptance remain pending. See [SQL cloud acceptance](sql_cloud_acceptance.md).
+
+## Orchestration closeout — 25 December 2026
+
+AC-10 full-snapshot repeatability accepted for the supplied snapshot and pinned revision; end-to-end execution component of AC-13 accepted. The orchestration job ran eight tasks twice with 50 checks per run. Final repository/privacy and reviewer reproducibility gates remain pending. See [Orchestration cloud acceptance](orchestration_cloud_acceptance.md).

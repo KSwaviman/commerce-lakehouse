@@ -45,3 +45,7 @@ coverage of the job-definition module (only its standalone entrypoint
 uncovered in that coverage invocation). Ruff passed. The full unit
 collection now has 357 cases. See the orchestration runbook for cloud
 deployment and acceptance; no job has been deployed by this local test.
+
+## Orchestration closeout — 25 December 2026
+
+The eight-task job deployed and succeeded twice at caee65c; all eight business fingerprints matched, with fresh consistent publication lineage. The 50 checks per run and exact evidence are recorded in [Orchestration cloud acceptance](orchestration_cloud_acceptance.md).
