@@ -37,3 +37,11 @@ workspace URLs are stored in the job generator.
 The RED stub intentionally raises NotImplementedError. Author-side:
 18 intentional failures (0.15 seconds). The original assertions must
 remain unchanged in GREEN. Final end-to-end acceptance is pending.
+
+## GREEN checkpoint
+
+Author-side: the 18 unchanged tests passed in 0.07 seconds; 97% line
+coverage of the job-definition module (only its standalone entrypoint
+uncovered in that coverage invocation). Ruff passed. The full unit
+collection now has 357 cases. See the orchestration runbook for cloud
+deployment and acceptance; no job has been deployed by this local test.
