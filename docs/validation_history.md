@@ -1,5 +1,7 @@
 # Validation evidence
 
+> Current status: Final hardening: RED 41c19cb (12 failed as intended), GREEN c529ba7 (54 targeted passed, 17 private regression passed, Ruff passed). Full Linux unit test run on the hardened source snapshot: 369 passed, 96% coverage (911 statements, 40 missed), 292.78 seconds; one environment-plugin deprecation warning. Two hardened job runs succeeded; see [final acceptance](final_acceptance.md) for exact evidence and remaining captures.
+
 The Git history records source and test changes; CI runs record execution against
 a commit. This file summarizes selected significant checkpoints. It is not a
 replacement for the full pytest JUnit and coverage artifacts.

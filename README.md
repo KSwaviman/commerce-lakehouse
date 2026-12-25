@@ -1,88 +1,128 @@
 # Commerce Lakehouse
 
-A batch-oriented e-commerce data engineering platform designed for Databricks, PySpark and Delta Lake. It turns heterogeneous operational source files into validated, analytics-ready datasets using a medallion architecture.
+**A test-driven, auditable batch data engineering platform on Databricks.**
 
-> Project status: design and source profiling complete; pipeline implementation, automated tests, deployment and execution validation are in progress. The planned capabilities below are not yet implemented.
+Transforms an approved e-commerce snapshot from three heterogeneous source formats into canonical dimensions, an order-line master table, reconciled profit aggregates and four Spark SQL reports. Implemented with PySpark and managed Delta tables on Databricks Free Edition; the orchestration runs a pinned Git revision on serverless compute.
+
+| Verified outcome | Result |
+|---|---:|
+| Bronze source records | 12,638 |
+| Enriched order lines (no join fan-out) | 9,994 |
+| Unique product dimension rows | 1,818 |
+| Gold aggregate groups | 8,129 |
+| Exact signed profit conserved | 278,417.03 |
+| Cloud validation checks per observed full run | 50 |
+| Hardened job executions | 2 successful |
+| Hardened full local unit suite (Linux) | 369 passed; 96% line coverage |
+| Hardened private snapshot regression | 17 passed |
+
+All 369 unit cases passed in a separate Linux execution of the hardened code snapshot; the earlier 357-case CI run and latest CI evidence are distinct. See [acceptance evidence](docs/final_acceptance.md) for the distinction between verified and outstanding results. No currency is inferred from the inputs.
+
+## Why this project matters
+
+A naive join to the original product data would inflate profit by **25,600.21 (9.19%)** and create 343 additional order lines. The pipeline resolves classification deterministically before joining, retains missing references and preserves exact decimal totals. Source admission now verifies the approved file manifest **before** any business-table overwrite.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    L["Landing volume<br/>Excel · CSV · JSON"] --> B["Bronze<br/>Raw tables"]
-    B --> C["Silver<br/>Customer dimension"]
-    B --> P["Silver<br/>Product dimension"]
-    B --> O["Silver<br/>Enriched orders"]
-    C --> O
-    P --> O
-    O --> G["Gold<br/>Profit aggregates"]
-    G --> R["SQL reports"]
-    O -. quality metrics .-> M["Run audit & quality monitoring"]
-    B -. quality metrics .-> M
-    G -. reconciliation .-> M
+    L["Authorized files<br/>XLSX · CSV · JSON"] --> V["Unity Catalog<br/>Landing volume"]
+    V --> B["Bronze<br/>3 raw Delta tables"]
+    B --> D["Silver dimensions<br/>Customers · Products"]
+    B --> F["Silver master<br/>Enriched order lines"]
+    D --> F
+    F --> G["Gold<br/>Profit by year, classification, customer"]
+    G --> R["Spark SQL<br/>4 reconciled reports"]
+    B -. "file and run audit" .-> M["Monitoring<br/>4 audit tables"]
+    F -. "publication audit" .-> M
+    G -. "publication audit" .-> M
 ```
 
-## Scope
+The Lakeflow Job executes eight dependency-controlled tasks in sequence:
 
-- Ingest customer, product and order data using the original supplied files.
-- Preserve source records and define explicit schema and data quality contracts.
-- Build deterministic customer and product dimensions and enrich order lines without introducing join fan-out.
-- Produce profit aggregates at year, product category, product subcategory and customer grain.
-- Query the aggregate table using four Spark SQL reports.
-- Validate transformations with PyTest, and run storage and end-to-end checks in Databricks.
-
-## Technology
-
-| Component | Target |
-|---|---|
-| Databricks | Free Edition, serverless Spark, Unity Catalog |
-| Local development | Python 3.12, Java 17, PySpark 4.2.0 |
-| Storage | Delta Lake managed tables; managed landing volume |
-| Testing | PyTest, PyTest-Cov, PySpark testing utilities |
-| Code quality | Ruff |
-| Version control and CI | GitHub and planned GitHub Actions |
-
-## Repository layout
-
-```text
-commerce-lakehouse/
-├── .github/workflows/           # Planned CI workflow
-├── config/                     # Planned environment configuration
-├── docs/                       # Architecture, contracts and quality policies
-├── notebooks/                  # Planned Databricks orchestration notebooks
-├── src/commerce_lakehouse/     # Reusable Python and PySpark logic
-├── tests/                      # Unit, integration, regression and e2e
-├── pyproject.toml
-└── README.md
+```mermaid
+flowchart TD
+    A["00 Setup"] --> B["01 Bronze ingestion<br/>Approved-manifest admission"]
+    B --> C["01 Bronze validation · 19 checks"]
+    C --> D["02 Silver transformation"]
+    D --> E["03 Silver validation · 14 checks"]
+    E --> F["04 Gold aggregation"]
+    F --> G["05 Gold validation · 9 checks"]
+    G --> H["06 SQL reporting · 8 checks"]
 ```
 
-## Development setup
+All business transformations for requirements 1–4 use the DataFrame API. Requirement 5 uses explicit `spark.sql` queries. Administrative SQL creates catalog objects only. A failure prevents downstream tasks from running. Monitoring tables are append-only; the business tables are full-snapshot overwrites.
 
-Prerequisites: Python 3.12, JDK 17 with JAVA_HOME configured, and Git.
+## Business results
+
+![Annual profit, 2014 to 2017](docs/assets/annual-profit.svg)
+
+All four reports independently conserve the signed profit control total:
+
+| Report | Groups |
+|---|---:|
+| By year | 4 |
+| By year and product category | 16 |
+| By customer | 793 |
+| By customer and year | 2,499 |
+
+See [business insights](docs/business_insights.md) for category totals, negative profit, missing classifications and quantified data-quality impact.
+
+## Quick start
+
+1. Clone the repository, use Python 3.12 and Java 17, create a local virtual environment, install `.[dev]`.
+2. Run the local synthetic unit suite and Ruff. Optionally run the 17 private regression cases against authorized original files.
+3. In Databricks, import the Git folder, run setup in a dedicated writable catalog and upload the exact three approved files to its landing volume.
+4. Render and deploy the Git-pinned Lakeflow Job (or execute the eight notebooks in order).
+5. Verify run state, counts, reconciliation, lineage and repeat-run fingerprints.
+
+[Full reviewer quick-start guide](docs/reviewer_guide.md) · [Operational runbook](docs/operational_runbook.md)
+
+Windows PowerShell, from repository root:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
 python -m pip check
+python -m ruff check .
+python -m pytest tests/unit -q --cov=commerce_lakehouse --cov-report=term-missing
 ```
 
-The deployed notebooks will use the Spark session supplied by Databricks. Local unit tests will use a separate local Spark session; cloud integration tests will validate the managed Delta and Unity Catalog features. Do not install the local PySpark development extra over the Databricks runtime.
+The repository's development dependencies are for local/CI PySpark, not for installation over Databricks serverless Spark. CI uses Java 17 and Python 3.12 with synthetic fixtures and saves JUnit and coverage reports.
 
-## Input data and privacy
+## Repository structure
 
-Obtain authorized copies of Customer.xlsx, Products.csv and Orders.json from the data owner. Keep them outside the public Git repository in a local landing directory, and upload the unchanged files to the project's managed Databricks volume when authorized. The source files are not included in this repository. No data-bearing notebook outputs, personal information or credentials should be committed.
+```text
+.github/workflows/       CI: lint, unit tests and evidence artifacts
+docs/                   Contracts, source findings, design decisions, runbooks, evidence
+notebooks/              Eight Databricks task entry points
+src/commerce_lakehouse/ Reusable transformation, validation and orchestration modules
+tests/unit/             Synthetic, isolated behaviour and failure checks
+tests/regression/       Authorized snapshot checks with independent oracle
+pyproject.toml          Local package and tool configuration
+requirements-regression.txt  Optional private regression dependency
+```
 
-Tests use small synthetic fixtures to exercise isolated behavior. Full-snapshot regression tests use only the authorized supplied source files, with externally configured paths.
+## Engineering and evidence
 
-## Design documentation
+| Document | Purpose |
+|---|---|
+| [Architecture](docs/architecture.md) | Storage, modules, execution path, audit model |
+| [Contracts](docs/data_contracts.md) | Grain, types, validation and null policies |
+| [Data quality findings](docs/data_quality_findings.md) | Independent source profile and reconciliation benchmarks |
+| [Design decisions](docs/design_decisions.md) | Explicit choices and ambiguity resolution |
+| [Acceptance and traceability](docs/acceptance_criteria.md) | Requirements mapped to notebooks, tests and outcomes |
+| [Test strategy](docs/test_strategy.md) / [History](docs/validation_history.md) | TDD and test checkpoints |
+| [Final acceptance](docs/final_acceptance.md) | Actual cloud, local, CI and privacy evidence |
+| [Release readiness review](docs/release_readiness_review.md) | Findings and risk dispositions |
+| [Production readiness](docs/production_readiness.md) | Boundaries and enterprise roadmap |
+| [Reviewer guide](docs/reviewer_guide.md) / [Runbook](docs/operational_runbook.md) | Reproduction, deployment and recovery |
 
-- [Architecture](docs/architecture.md)
-- [Data contracts](docs/data_contracts.md)
-- [Source data quality findings](docs/data_quality_findings.md)
-- [Design decisions and assumptions](docs/design_decisions.md)
-- [Acceptance criteria and requirements traceability](docs/acceptance_criteria.md)
-- [Test strategy](docs/test_strategy.md)
+## Scope and data privacy
 
-## Key correctness invariant
+Production-style implementation for a dedicated full-snapshot batch workload, not a live production service. Per-table Delta overwrite is atomic; multi-table publication and independent-writer isolation are **not** implemented. Source files must remain immutable during the run. The fixed snapshot checks and bounded JSON reader are not a scale benchmark. Free Edition has no production SLA.
 
-For the supplied snapshot, exactly 9,994 order lines must survive enrichment, with a total rounded profit of 278,417.03. An unvalidated join to the original products file would overstate this profit by 25,600.21. The pipeline is designed to detect and prevent that failure.
+The original datasets are **not distributed** in Git; obtain authorized copies from the data owner. Customer email, telephone and address remain restricted to the raw/landing layer; customer names still require authorized downstream access. Job reporting suppresses customer-detail displays by default. Never commit data, tokens, workspace credentials or data-bearing notebook outputs.
+
+The hardened business code was deployed at `c529ba7b1a69141d7d21bc4ab855ef46c1dd9b10`. Documentation changes are not a new cloud execution. See the acceptance record for exact revision-specific evidence.

@@ -1,5 +1,7 @@
 # Bronze cloud execution runbook
 
+> Current status: Historical stage setup: native reader, storage, lineage and integration subsequently passed. Hardened Bronze admission now validates manifest sizes, hashes and row counts before any business write, plus post-write checks. See [final acceptance](final_acceptance.md).
+
 ## Scope
 
 The pipeline uses the existing Spark session on Databricks Free Edition and
@@ -34,8 +36,7 @@ administrative catalog/schema/volume DDL is separate.
    may accumulate, and the run IDs must differ. Monitor Databricks quota usage.
 
 Expected snapshot counts: customers 793, products 1,851, orders 9,994.
-Total 12,638. Order profit control total 278,417.03. These figures are asserted
-only by the snapshot-specific verification notebook (not generic ingestion).
+Total 12,638. Order profit control total 278,417.03. The hardened assessment runner enforces approved counts before publication; the snapshot-specific verification notebook also enforces exact financial and field controls.
 
 ## Monitoring
 

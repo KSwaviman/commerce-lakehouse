@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-labelledby="title desc">
+<title id="title">Annual profit</title>
+<desc id="desc">2014: 39,185.75; 2015: 63,073.09; 2016: 65,073.23; 2017: 111,084.96</desc>
+<rect width="840" height="330" rx="12" fill="#ffffff"/>
+<text x="26" y="35" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#142a40">Annual profit</text>
+<text x="26" y="57" font-family="Arial,sans-serif" font-size="12" fill="#536374">Signed profit · source units</text>
+<line x1="204.0" x2="204.0" y1="74" y2="279" stroke="#dce5ec"/>
+<text x="204.0" y="302" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#536374">0k</text>
+<line x1="334.0" x2="334.0" y1="74" y2="279" stroke="#dce5ec"/>
+<text x="334.0" y="302" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#536374">30k</text>
+<line x1="464.0" x2="464.0" y1="74" y2="279" stroke="#dce5ec"/>
+<text x="464.0" y="302" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#536374">60k</text>
+<line x1="594.0" x2="594.0" y1="74" y2="279" stroke="#dce5ec"/>
+<text x="594.0" y="302" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#536374">90k</text>
+<line x1="724.0" x2="724.0" y1="74" y2="279" stroke="#dce5ec"/>
+<text x="724.0" y="302" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#536374">120k</text>
+<text x="26" y="104" font-family="Arial,sans-serif" font-size="15" fill="#142a40">2014</text>
+<rect x="204" y="83" width="169.80491666666666" height="30" rx="3" fill="#167d88"/>
+<text x="381.80491666666666" y="103" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142a40">39,185.75</text>
+<text x="26" y="155" font-family="Arial,sans-serif" font-size="15" fill="#142a40">2015</text>
+<rect x="204" y="134" width="273.3167233333333" height="30" rx="3" fill="#167d88"/>
+<text x="485.3167233333333" y="154" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142a40">63,073.09</text>
+<text x="26" y="206" font-family="Arial,sans-serif" font-size="15" fill="#142a40">2016</text>
+<rect x="204" y="185" width="281.98399666666666" height="30" rx="3" fill="#167d88"/>
+<text x="493.98399666666666" y="205" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142a40">65,073.23</text>
+<text x="26" y="257" font-family="Arial,sans-serif" font-size="15" fill="#142a40">2017</text>
+<rect x="204" y="236" width="481.36816000000005" height="30" rx="3" fill="#26547c"/>
+<text x="693.36816" y="256" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142a40">111,084.96</text>
+</svg>

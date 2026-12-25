@@ -1,12 +1,14 @@
 # Source and target data contracts
 
+> Current status: These are implemented contracts for the approved snapshot. Bronze lineage metadata is implemented; snapshot admission hashes and counts are enforced before business-table overwrites in the assessment runner.
+
 ## Contract conventions
 
 Names use lowercase snake_case. Keys are opaque strings, trimmed at the edges where applicable; do not impose a format that is not guaranteed by the source owner. Source column names are explicitly mapped rather than guessed. Empty or whitespace-only business keys are invalid.
 
 The input files are an immutable snapshot. The Bronze representations retain all source fields and their values as strings (using the reader's equivalent text representation for native numeric cells/tokens); unchanged input bytes remain in landing as the authoritative originals. This separates parsing and normalization from business conversion. Source column validation is strict; detect unexpected/missing fields and ambiguous mappings, do not silently drop them. Exact row counts in this document are regression targets for the supplied snapshot, not hardcoded universal production constraints.
 
-Each Bronze row has four additional planned metadata columns: `_source_file STRING`, `_source_sha256 STRING`, `_run_id STRING` and `_ingested_at TIMESTAMP`. Populate them from resolved input/run context, not a filename API that may be unsupported on Spark Connect. Timestamps use UTC. Business-layer rows exclude volatile run metadata from business equality comparisons. Implementation may carry a run ID for operational lineage if useful.
+Each Bronze row has four additional metadata columns: `_source_file STRING`, `_source_sha256 STRING`, `_run_id STRING` and `_ingested_at TIMESTAMP`. Populate them from resolved input/run context, not a filename API that may be unsupported on Spark Connect. Timestamps use UTC. Business-layer rows exclude volatile run metadata from business equality comparisons. Implementation may carry a run ID for operational lineage if useful.
 
 ## 1. Customer.xlsx → bronze.raw_customers
 

@@ -88,8 +88,11 @@ files must be immutable until every lazy Spark read and write completes.
 
 ## Release gates still outstanding
 
-1. GREEN CI and final regression results on the hardened revision.
-2. Deploy the new tested Git SHA to the existing job and rerun twice; retain
-   actual task statuses, lineage and all unchanged business fingerprints.
-3. Complete repository/history review and reviewer reproduction instructions.
-4. Finish documentation, release readiness assessment and versioned release.
+1. Capture exact hardened/release CI results (private regression passed; full local Linux unit suite passed).
+2. Both hardened executions succeeded; capture the second hardened run’s business fingerprints for an explicit repeatability claim.
+3. Targeted history review and reviewer instructions completed; independent reproduction remains unobserved.
+4. Final documentation prepared; versioned release remains pending final approval.
+
+## Subsequent hardening evidence
+
+Windows targeted suite: 54 passed; private regression: 17 passed; Ruff passed. Independent local Linux suite on the reconstructed hardened code snapshot: 369 passed, 96% coverage, 292.78 seconds. Both hardened cloud executions succeeded. Source admission R-01 implemented and exercised on the approved source. Targeted reachable Git history checks returned no matches. See [final acceptance](final_acceptance.md) for evidence limitations and [production readiness](production_readiness.md) for remaining enterprise gaps.

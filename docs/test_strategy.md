@@ -1,5 +1,7 @@
 # Testing strategy
 
+> Current status: Final implementation and measured results are described in [final acceptance](final_acceptance.md). The planned case table below is the original test design, not the final count.
+
 ## TDD workflow
 
 Write failing, behavior-oriented tests against a small valid fixture; implement the minimum correct transformation; refactor while keeping the suite green. Validate edge cases and reconciliation before integrating the stage. Commit coherent increments; avoid passing tests by duplicating implementation logic in the expected result.
