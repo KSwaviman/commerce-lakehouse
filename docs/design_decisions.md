@@ -1,6 +1,8 @@
 # Design decisions and assumptions
 
-The following decisions are proposed for implementation and are explicit so reviewers can evaluate them. Any material change should update its corresponding contract and tests.
+> Current status: The decisions below describe the implemented design, with approved-manifest admission added before Bronze overwrite in the hardened revision. See [architecture](architecture.md) and [production readiness](production_readiness.md).
+
+The following decisions were adopted for implementation and are explicit so reviewers can evaluate them. Any material change should update its corresponding contract and tests.
 
 | ID | Decision | Rationale / consequence |
 |---|---|---|
@@ -28,6 +30,6 @@ The following decisions are proposed for implementation and are explicit so revi
 3. The Gold grain combines the four dimensions requested; SQL uses further rollups. The aggregate amount is profit, not revenue.
 4. Currency/unit conventions and business-specific rules for correcting postal codes or choosing conflicting product attributes are not specified; no corrections or currency are invented.
 5. Current source entries are shipped, positive-quantity order lines. The snapshot contract requires dates and positive quantities; unshipped orders, returns with negative quantities and incremental corrections would require a revised business contract.
-6. Cloud use is subject to authorization of the supplied datasets and Free Edition constraints. No production deployment, SLA or completed CI/CD is implied by this design.
+6. Cloud use is subject to authorization of the supplied datasets and Free Edition constraints. No production deployment or SLA is implied by this design; CI and cloud execution are demonstrated.
 
 There is no blocking ambiguity for the requested analyses given the above documented assumptions. If the data owner supplies an authoritative rule, revise the contracts and tests rather than silently replacing the chosen behavior.

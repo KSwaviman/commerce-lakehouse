@@ -8,6 +8,7 @@ No business transformation is performed here.
 import csv
 import hashlib
 import json
+import re
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -18,7 +19,7 @@ from commerce_lakehouse.exceptions import (
     SourceParseError,
     SourceSchemaError,
 )
-from commerce_lakehouse.schemas import SourceContract
+from commerce_lakehouse.schemas import SOURCE_CONTRACTS, SourceContract
 
 # A multi-line JSON array is an indivisible input file. Bound the driver's
 # structural validation memory for this snapshot-oriented ingestion adapter.
@@ -153,3 +154,43 @@ def validate_json(path: Path, contract: SourceContract) -> SourceLayout:
             )
 
     return SourceLayout(contract.source_columns, len(records))
+
+
+def verify_snapshot_manifest(manifest_path: Path, source_root: Path) -> dict:
+    """Verify the exact approved snapshot before any business-table writes.
+
+    The manifest is trusted, version-controlled configuration. Files must
+    remain immutable for the entire run; a hash check is not a file lock.
+    Only the contracted input paths are consumed.
+    """
+    try:
+        manifest = json.loads(
+            manifest_path.read_text(encoding="utf-8"), object_pairs_hook=_unique_object
+        )
+    except (OSError, UnicodeError, ValueError) as exc:
+        raise SourceFileError("Cannot read approved source manifest") from exc
+
+    if not isinstance(manifest, dict) or set(manifest) != {
+        contract.filename for contract in SOURCE_CONTRACTS
+    }:
+        raise SourceSchemaError("Approved manifest must identify exactly the contracted files")
+
+    for name, entry in manifest.items():
+        if (
+            not isinstance(entry, dict)
+            or type(entry.get("bytes")) is not int
+            or entry["bytes"] <= 0
+            or type(entry.get("rows")) is not int
+            or entry["rows"] <= 0
+            or not isinstance(entry.get("sha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", entry["sha256"])
+        ):
+            raise SourceSchemaError(f"{name}: invalid approved manifest entry")
+        path = source_root / name
+        try:
+            size = path.stat().st_size
+        except OSError as exc:
+            raise SourceFileError(f"{name}: approved input unavailable") from exc
+        if size != entry["bytes"] or file_sha256(path) != entry["sha256"]:
+            raise SourceFileError(f"{name}: approved snapshot size/checksum mismatch")
+    return manifest

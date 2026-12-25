@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-labelledby="title desc">
+<title id="title">Profit by product category</title>
+<desc id="desc">Technology: 142,942.26; Office Supplies: 125,848.36; Furniture: 7,627.18; Unknown: 1,999.23</desc>
+<rect width="840" height="330" rx="12" fill="#ffffff"/>
+<text x="26" y="35" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#142a40">Profit by product category</text>
+<text x="26" y="57" font-family="Arial,sans-serif" font-size="12" fill="#536374">Signed profit · source units</text>
+<line x1="204.0" x2="204.0" y1="74" y2="279" stroke="#dce5ec"/>
+<text x="204.0" y="302" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#536374">0k</text>
+<line x1="308.0" x2="308.0" y1="74" y2="279" stroke="#dce5ec"/>
+<text x="308.0" y="302" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#536374">30k</text>
+<line x1="412.0" x2="412.0" y1="74" y2="279" stroke="#dce5ec"/>
+<text x="412.0" y="302" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#536374">60k</text>
+<line x1="516.0" x2="516.0" y1="74" y2="279" stroke="#dce5ec"/>
+<text x="516.0" y="302" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#536374">90k</text>
+<line x1="620.0" x2="620.0" y1="74" y2="279" stroke="#dce5ec"/>
+<text x="620.0" y="302" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#536374">120k</text>
+<line x1="724.0" x2="724.0" y1="74" y2="279" stroke="#dce5ec"/>
+<text x="724.0" y="302" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#536374">150k</text>
+<text x="26" y="104" font-family="Arial,sans-serif" font-size="15" fill="#142a40">Technology</text>
+<rect x="204" y="83" width="495.53316800000005" height="30" rx="3" fill="#167d88"/>
+<text x="707.533168" y="103" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142a40">142,942.26</text>
+<text x="26" y="155" font-family="Arial,sans-serif" font-size="15" fill="#142a40">Office Supplies</text>
+<rect x="204" y="134" width="436.27431466666667" height="30" rx="3" fill="#167d88"/>
+<text x="648.2743146666667" y="154" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142a40">125,848.36</text>
+<text x="26" y="206" font-family="Arial,sans-serif" font-size="15" fill="#142a40">Furniture</text>
+<rect x="204" y="185" width="26.440890666666668" height="30" rx="3" fill="#167d88"/>
+<text x="238.44089066666666" y="205" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142a40">7,627.18</text>
+<text x="26" y="257" font-family="Arial,sans-serif" font-size="15" fill="#142a40">Unknown</text>
+<rect x="204" y="236" width="6.930664" height="30" rx="3" fill="#26547c"/>
+<text x="218.930664" y="256" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142a40">1,999.23</text>
+</svg>

@@ -1,5 +1,7 @@
 # Bronze ingestion implementation
 
+> Current status: Historical implementation checkpoint. Bronze storage and cloud verification completed later; see [final acceptance](final_acceptance.md). The hardened runner enforces the approved manifest before writes.
+
 ## Scope
 
 This increment implements source-to-DataFrame ingestion. It does not provision

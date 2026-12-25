@@ -31,7 +31,7 @@ print(f"Catalog: {config.catalog}")
 from commerce_lakehouse.bronze_pipeline import run_bronze
 
 # No user-supplied business data is printed. Every run gets a fresh UUID.
-result = run_bronze(spark, config)
+result = run_bronze(spark, config, manifest_path=root / "docs/source_manifest.json")
 print(f"Bronze run SUCCEEDED: {result.run_id}")
 for file in result.files:
     print(f"{file.target_table}: {file.source_rows} -> {file.target_rows} rows")

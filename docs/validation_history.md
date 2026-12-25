@@ -1,5 +1,7 @@
 # Validation evidence
 
+> Current status: Final hardening: RED 41c19cb (12 failed as intended), GREEN c529ba7 (54 targeted passed, 17 private regression passed, Ruff passed). Full Linux unit test run on the hardened source snapshot: 369 passed, 96% coverage (911 statements, 40 missed), 292.78 seconds; one environment-plugin deprecation warning. Two hardened job runs succeeded; all eight business fingerprints matched across four complete executions. CI at cfa27d3: 369 passed, 96% coverage, 136.30 seconds. See [final acceptance](final_acceptance.md) for exact evidence and remaining release conditions.
+
 The Git history records source and test changes; CI runs record execution against
 a commit. This file summarizes selected significant checkpoints. It is not a
 replacement for the full pytest JUnit and coverage artifacts.
@@ -61,3 +63,7 @@ Gold aggregation and publication accepted: all nine cloud checks passed, 8,129 g
 ## SQL closeout — 25 December 2026
 
 SQL RED checkpoint 027cebe: 21 intentional failures; Ruff passed. Windows GREEN checkpoint dbe06e9: 326 unit tests and 17 private regression tests passed, 95% overall and 96% SQL module line coverage; Ruff and CI passed as reported. Cloud adapter checkpoint b413efb: 13 author-side targeted tests passed, 100% adapter line coverage; 339 total unit cases collected and CI passed as reported. Databricks reporting passed eight checks on both runs; all four fingerprints and three upstream IDs matched. See [SQL cloud acceptance](sql_cloud_acceptance.md). AC-09 is accepted. End-to-end orchestration and final acceptance remain pending.
+
+## Orchestration closeout — 25 December 2026
+
+Orchestration RED 8ddc535 / GREEN caee65c: 18 targeted tests passed, 97% generator line coverage, 357 total unit cases collected, CI passed as reported. Two full cloud runs passed 50 checks each and all eight business fingerprints matched. See [Orchestration cloud acceptance](orchestration_cloud_acceptance.md).

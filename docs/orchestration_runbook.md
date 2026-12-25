@@ -1,5 +1,7 @@
 # Lakeflow Job deployment and end-to-end acceptance
 
+> Current status: The final job uses 50 checks per observed execution: 19 Bronze, 14 Silver, 9 Gold, 8 SQL. The hardened release revision was deployed using the partial update procedure in [operational runbook](operational_runbook.md).
+
 ## Design
 
 The repository's job-definition module renders a Jobs API create request
@@ -80,7 +82,7 @@ production availability, recovery-time or performance SLA.
 
 On success, record orchestrator job/run ID, commit, all eight task states
 and observed stage lineage. Expected validation output: 19 Bronze,
-11 Silver, 9 Gold and 8 SQL gates (47 per successful full run), and
+14 Silver, 9 Gold and 8 SQL gates (50 per successful full run), and
 published counts 793/1,851/9,994 source rows, 793 customer dimension rows,
 1,818 product dimension rows, 9,994 enriched order lines, 8,129 Gold
 groups, 278,417.03 exact signed profit. Report counts: 4,16,793,2499.
@@ -109,3 +111,7 @@ A future merged revision is deployed by explicitly updating the existing
 job's Git commit and comparing settings, not by creating an additional
 job or changing the user's Git folder. Document the deployed commit
 with end-to-end evidence before final project acceptance.
+
+## Orchestration closeout — 25 December 2026
+
+Actual final gate count is 50 per run (19 Bronze, 14 Silver, 9 Gold, 8 SQL), superseding the earlier estimate of 47. Both executions succeeded and all eight fingerprints matched. See [Orchestration cloud acceptance](orchestration_cloud_acceptance.md).
