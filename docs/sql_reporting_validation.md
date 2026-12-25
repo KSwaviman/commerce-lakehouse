@@ -94,3 +94,7 @@ The GREEN milestone is accepted locally. The new read-only cloud adapter and
 notebook are a subsequent increment; see [SQL cloud runbook](sql_cloud_runbook.md).
 AC-09 cloud acceptance remains pending until actual Databricks results
 and a matching repeat-run fingerprint are recorded.
+
+## SQL closeout — 25 December 2026
+
+Managed SQL reporting acceptance completed at b413efb. Both Databricks runs passed eight gates, all four report fingerprints matched, and the same Gold/Silver/Bronze run IDs were reported. CI passed as reported. See [SQL cloud acceptance](sql_cloud_acceptance.md) for the exact observed controls and limitations. Previous cloud-pending statements are historical.

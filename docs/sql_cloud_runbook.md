@@ -95,3 +95,7 @@ the previous 326-case suite passed locally and CI at dbe06e9.
 
 Actual Databricks execution is pending. Dedicated CI and the user's
 cloud execution are independent acceptance evidence.
+
+## SQL closeout — 25 December 2026
+
+The runbook was executed successfully twice in Databricks. Eight of eight checks passed on each run, all four report fingerprint comparisons matched, and the upstream lineage remained unchanged. See [SQL cloud acceptance](sql_cloud_acceptance.md). The earlier pending status describes the pre-execution state only.

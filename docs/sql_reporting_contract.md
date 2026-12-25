@@ -43,3 +43,7 @@ The original RED checkpoint above remains historical evidence. The four
 queries and independent reconciliation are implemented. See
 [SQL reporting validation](sql_reporting_validation.md) for executable
 validation evidence, defensive tests, and the remaining cloud gate.
+
+## SQL closeout — 25 December 2026
+
+Task 5 implemented and accepted using notebooks/06_sql_reporting.py. All four output grains, signed totals, and exact group/value reconciliation passed in the managed workspace twice. See [SQL cloud acceptance](sql_cloud_acceptance.md). The original RED contract is retained as historical test-first evidence.
