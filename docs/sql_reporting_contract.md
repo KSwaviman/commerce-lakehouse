@@ -36,3 +36,10 @@ Author-side RED execution: local Spark 4.2.0, 21 failed in 8.14 seconds;
 all 21 failures were the deliberate NotImplementedError from the RED
 stub. Ruff passed. Prior 294 unit cases are unchanged. GREEN is expected
 to collect 315 unit cases. No cloud result is claimed by RED.
+
+## GREEN implementation status
+
+The original RED checkpoint above remains historical evidence. The four
+queries and independent reconciliation are implemented. See
+[SQL reporting validation](sql_reporting_validation.md) for executable
+validation evidence, defensive tests, and the remaining cloud gate.

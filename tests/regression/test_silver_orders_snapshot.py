@@ -24,6 +24,7 @@ from commerce_lakehouse.dimensions import (
 from commerce_lakehouse.ingestion import read_bronze
 from commerce_lakehouse.orders import build_order_fact
 from commerce_lakehouse.schemas import CUSTOMERS, ORDERS, PRODUCTS
+from commerce_lakehouse.sql_reporting import build_sql_reports, validate_sql_reports
 
 pytestmark = pytest.mark.regression
 RUN_AT = datetime(2026, 1, 1, tzinfo=UTC)
@@ -264,3 +265,47 @@ def test_gold_annual_and_unknown_control_totals(gold_aggregate):
         (F.col("product_category") == "Unknown") | (F.col("product_subcategory") == "Unknown")
     ).agg(F.sum("order_line_count"), F.sum("total_profit")).first()
     assert tuple(unknown) == (204, Decimal("1999.23"))
+
+
+@pytest.fixture(scope="module")
+def sql_reports(spark, gold_aggregate):
+    from uuid import uuid4
+
+    view = "gold_snapshot_" + uuid4().hex
+    gold_aggregate.createOrReplaceTempView(view)
+    try:
+        yield build_sql_reports(spark, view)
+    finally:
+        spark.catalog.dropTempView(view)
+
+
+@pytest.fixture(scope="module")
+def source_report_oracle(source_root, customer_rows):
+    return _fact_oracle(source_root, customer_rows)
+
+
+@pytest.mark.parametrize(("report_name", "keys", "expected_count"), [
+    ("profit_by_year", ("order_year",), 4),
+    ("profit_by_year_category", ("order_year", "product_category"), 16),
+    ("profit_by_customer", ("customer_id", "customer_name"), 793),
+    ("profit_by_customer_year", ("customer_id", "order_year", "customer_name"), 2499),
+])
+def test_sql_report_matches_independent_source_oracle(
+    sql_reports, source_report_oracle, report_name, keys, expected_count,
+):
+    # Independent Python grouping over raw-source-derived order lines, not
+    # the SQL implementation or materialized Gold table.
+    expected = defaultdict(lambda: Decimal("0.00"))
+    for row in source_report_oracle.values():
+        expected[tuple(row[key] for key in keys)] += row["profit"]
+
+    rows = sql_reports[report_name].collect()
+    actual = {tuple(row[key] for key in keys): row.total_profit for row in rows}
+    assert len(rows) == len(actual) == expected_count
+    matched = actual == dict(expected)
+    assert matched, f"{report_name}: source oracle mismatch"
+    assert sum(actual.values()) == Decimal("278417.03")
+
+
+def test_sql_snapshot_passes_distributed_reconciliation(gold_aggregate, sql_reports):
+    validate_sql_reports(gold_aggregate, sql_reports)
