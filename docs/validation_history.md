@@ -57,3 +57,7 @@ This acceptance record supersedes the earlier pending cloud validation status.
 ## Gold closeout — 24 December 2026
 
 Gold aggregation and publication accepted: all nine cloud checks passed, 8,129 groups / 9,994 order lines / 278,417.03 exact total profit. Gold fingerprint matched on repeat execution as confirmed by the user. Final supplied run IDs and detailed test evidence are in [Gold cloud acceptance](gold_cloud_acceptance.md). Prior pending statuses are historical; Task 5 is still pending.
+
+## SQL closeout — 25 December 2026
+
+SQL RED checkpoint 027cebe: 21 intentional failures; Ruff passed. Windows GREEN checkpoint dbe06e9: 326 unit tests and 17 private regression tests passed, 95% overall and 96% SQL module line coverage; Ruff and CI passed as reported. Cloud adapter checkpoint b413efb: 13 author-side targeted tests passed, 100% adapter line coverage; 339 total unit cases collected and CI passed as reported. Databricks reporting passed eight checks on both runs; all four fingerprints and three upstream IDs matched. See [SQL cloud acceptance](sql_cloud_acceptance.md). AC-09 is accepted. End-to-end orchestration and final acceptance remain pending.

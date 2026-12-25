@@ -40,3 +40,7 @@ Refer to [source data quality findings](data_quality_findings.md) for independen
 ## Gold closeout — 24 December 2026
 
 Gold AC-08 accepted (8,129 groups, 9,994 order lines, 278,417.03 exact profit). Gold repeat-content comparison for AC-10 accepted on the supplied snapshot; regression and broader end-to-end gates are separately tracked. See [Gold cloud acceptance](gold_cloud_acceptance.md). Task 5 AC-09 and final project closeout remain pending.
+
+## SQL closeout — 25 December 2026
+
+AC-09 accepted: all four Spark SQL reports independently reconcile, with 4 / 16 / 793 / 2,499 rows respectively and 278,417.03 profit in each report. The actual reporting notebook is notebooks/06_sql_reporting.py (supersedes the planned 05 path above). Reporting repeatability under AC-10 accepted on the unchanged snapshot; whole-pipeline repeatability and AC-12–14 final acceptance remain pending. See [SQL cloud acceptance](sql_cloud_acceptance.md).
