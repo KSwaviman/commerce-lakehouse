@@ -12,7 +12,7 @@ Recorded 25 December 2026. Evidence is revision-specific; this document records 
 | GREEN Windows private regression | 17 passed in 115.52 seconds |
 | Earlier complete Linux CI | commit 17403eb; 357 passed, 96% line coverage, 119 seconds; [CI evidence](https://github.com/KSwaviman/commerce-lakehouse/actions/runs/51735545715) |
 | Hardened full local Linux suite (reconstructed from reviewed archive plus hardening patch) | 369 passed in 292.78 seconds; 96% line coverage (911 statements, 40 missed); Python 3.12.16; one unrelated AnyIO pytest-plugin deprecation warning |
-| Hardened full CI | Rerun reported, exact final CI pass count and coverage not yet supplied |
+| Hardened documentation checkpoint CI | cfa27d3: 369 passed in 136.30 seconds; 871/911 statements covered (95.61%, rounded to 96%); Python 3.12.16; HTML and XML coverage generated; workflow success reported |
 | Existing job update | Git SHA verified; 8 tasks; maximum concurrency 1; pre/post task JSON equality True |
 
 ## Hardened orchestrated executions
@@ -22,7 +22,7 @@ Recorded 25 December 2026. Evidence is revision-specific; this document records 
 | 764121442822853 | 216.991 seconds | SUCCESS |
 | 39828423232477 | 235.732 seconds | SUCCESS |
 
-Both states were supplied by Jobs CLI list-runs output after the job update. First-run notebook output separately shows 19 + 14 + 9 + 8 = 50 passing integration checks and exact source/report reconciliation. Second-run notebook details were not supplied; SUCCESS is corroboration that the configured dependency-controlled job completed, not a separately transcribed 50-check/fingerprint log.
+Both states were supplied by Jobs CLI list-runs output after the job update. First-run notebook output separately shows 19 + 14 + 9 + 8 = 50 passing integration checks and exact source/report reconciliation. Second hardened run: Silver (14), Gold (9), SQL (8) notebook checks explicitly captured and passed; Bronze validation task succeeded per Jobs UI, but its 19 individual check lines were not separately transcribed. All eight second-run business fingerprints match the first hardened run and prior two original runs exactly.
 
 First hardened run stage lineage:
 
@@ -32,9 +32,17 @@ First hardened run stage lineage:
 | Silver | a06b5563-f1b0-4ef1-9f08-d9104e44e682 |
 | Gold | cd86a7f3-8ffb-45af-82f8-6894f54dfdfc |
 
-SQL reporting used these same stage IDs and made no new table publication.
+Second hardened run stage lineage (job 39828423232477):
 
-All eight first-hardened-run business digests match those in the [prior two-run orchestration acceptance](orchestration_cloud_acceptance.md):
+| Stage | Publication UUID |
+|---|---|
+| Bronze | 7bd1ed9d-75f9-4ea5-b34f-d7e25ce5c56d |
+| Silver | 7feac515-25ff-4a8b-9186-2e292356d956 |
+| Gold | 0612f207-12e4-4cd3-8025-d30a71149e5b |
+
+The publication UUIDs differ between executions, and the Silver, Gold and SQL lineage agrees within each execution. SQL reporting used the respective stage IDs and made no new table publication.
+
+All eight business digests match exactly across both hardened runs and the [prior two-run orchestration acceptance](orchestration_cloud_acceptance.md):
 
 | Dataset / report | SHA-256 digest |
 |---|---|
@@ -47,7 +55,7 @@ All eight first-hardened-run business digests match those in the [prior two-run 
 | profit_by_customer | 47e9c489e415daadfdcf6f7539ce7104f67dc1f7ce158b95ce9addc15de722a2 |
 | profit_by_customer_year | 1b2ab84797e353dc5dd9f80296fe4b567f5de1d25322d464313c225cd34833eb |
 
-The first hardened run preserves 793 / 1,851 / 9,994 raw rows, 793 / 1,818 dimensions, 9,994 fact rows, 8,129 Gold groups and 278,417.03 profit; each of four reports reconciles. Prior original orchestration runs supplied matching digests on two complete executions; hardened second digest verification remains to be recorded.
+The first hardened run preserves 793 / 1,851 / 9,994 raw rows, 793 / 1,818 dimensions, 9,994 fact rows, 8,129 Gold groups and 278,417.03 profit; each of four reports reconciles. The prior original runs (96371235337062 and 2588053836098) and both hardened runs (764121442822853 and 39828423232477) succeeded and produced the same eight business digests. All four SQL report totals on the latest run were 278,417.03, with 4, 16, 793 and 2,499 groups respectively.
 
 ## Targeted repository privacy checks
 
@@ -57,4 +65,4 @@ This is bounded evidence, not a formal security audit. It does not inspect inacc
 
 ## Release status
 
-All five functional requirements exercised. Source admission tested with adverse synthetic scenarios and executed successfully in cloud. Final release approval is conditional on exact CI pass evidence for the release revision and (for an explicit hardened repeatability claim) second-run fingerprint capture. The independent reviewer has not yet reproduced the pipeline. No concurrent-write, multi-table atomicity, large-scale or DR SLA assertion.
+All five functional requirements exercised. Source admission tested with adverse synthetic scenarios and executed successfully in cloud. Functional acceptance and repeatability evidence are complete for the supplied snapshot and deployed runtime. CI at cfa27d3 passed. The versioned release remains subject to successful CI on the final release commit and merge; documentation and package-version changes do not constitute another cloud run. The independent reviewer has not yet reproduced the pipeline. No concurrent-write, multi-table atomicity, large-scale or DR SLA assertion.

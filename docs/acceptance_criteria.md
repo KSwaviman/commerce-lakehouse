@@ -27,10 +27,10 @@ All five functional requirements were exercised on cloud. The raw and business t
 | AC-07 | Missing dimension attributes/references never lose valid lines | Passed; 204 product-missing lines, 137 missing-name lines |
 | AC-08 | Exact aggregate grain and conserved sum/count | Passed, 8,129 groups |
 | AC-09 | Four Spark SQL reports independently reconcile | Passed, 4 / 16 / 793 / 2,499 groups |
-| AC-10 | Same snapshot rerun does not change business values | Original revision passed two-run fingerprint comparison; hardened revision first run matches all 8 prior digests, second job SUCCESS; second digest capture outstanding |
+| AC-10 | Same snapshot rerun does not change business values | Passed; all 8 business digests exactly matched across four successful orchestrated executions (two original and two hardened) |
 | AC-11 | Fatal invalid input fails; warning exceptions survive with flags | Synthetic tests passed; no deliberate destructive cloud failure injection claimed |
 | AC-12 | No raw data, credentials or private outputs tracked | Targeted archive and reachable-history checks returned no matches; not a comprehensive secret scan |
-| AC-13 | Local/CI and cloud checks with correct evidence | Baseline CI 357/357 at 96%; hardened 369 unit tests passed locally on Linux (96% coverage), 54 targeted and 17 private regressions passed on Windows; two hardened cloud job successes; exact latest CI metrics not supplied |
+| AC-13 | Local/CI and cloud checks with correct evidence | Baseline CI 357/357 at 96%; hardened 369 unit tests passed locally on Linux (96% coverage), 54 targeted and 17 private regressions passed on Windows; two hardened cloud job successes; cfa27d3 CI 369 passed, 96% coverage, 136.30 seconds; final release-commit CI required |
 | AC-14 | Reviewer can reproduce with approved files and documented steps | Documented, developer executed; independent reviewer reproduction not yet observed |
 
 ## Evidence policy

@@ -12,11 +12,13 @@ Transforms an approved e-commerce snapshot from three heterogeneous source forma
 | Gold aggregate groups | 8,129 |
 | Exact signed profit conserved | 278,417.03 |
 | Cloud validation checks per observed full run | 50 |
-| Hardened job executions | 2 successful |
+| End-to-end job executions | 4 successful (2 hardened) |
+| Repeatability | 8/8 identical business fingerprints across all 4 executions |
+| CI at documentation checkpoint | 369 passed; 96% line coverage |
 | Hardened full local unit suite (Linux) | 369 passed; 96% line coverage |
 | Hardened private snapshot regression | 17 passed |
 
-All 369 unit cases passed in a separate Linux execution of the hardened code snapshot; the earlier 357-case CI run and latest CI evidence are distinct. See [acceptance evidence](docs/final_acceptance.md) for the distinction between verified and outstanding results. No currency is inferred from the inputs.
+All 369 unit cases passed independently on Linux and in CI at cfa27d3. Both hardened executions produced identical business fingerprints and consistent upstream lineage. See [acceptance evidence](docs/final_acceptance.md) for revision-specific evidence and release conditions. No currency is inferred from the inputs.
 
 ## Why this project matters
 

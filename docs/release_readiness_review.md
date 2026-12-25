@@ -64,7 +64,7 @@ is claimed.
 - No missing relative Markdown links detected by the simple link scan.
 
 These are bounded checks, not a comprehensive secret scanner or a historical
-credential audit. AC-12 remains pending full history review. Cloud diagnostics
+credential audit. This baseline review did not cover history; the subsequent targeted reachable-history checks are recorded below. Cloud diagnostics
 can contain sensitive source values; the source, Bronze and name-bearing
 downstream tables require authorized access.
 
@@ -86,13 +86,13 @@ that mode does not certify the approved snapshot. A second pre-write check
 detects a changed file during preparation, but is not a transaction lock:
 files must be immutable until every lazy Spark read and write completes.
 
-## Release gates still outstanding
+## Release gate disposition
 
-1. Capture exact hardened/release CI results (private regression passed; full local Linux unit suite passed).
-2. Both hardened executions succeeded; capture the second hardened run’s business fingerprints for an explicit repeatability claim.
+1. CI at cfa27d3: 369 passed, 96% coverage, 136.30 seconds. Private regression and full local Linux unit suites passed.
+2. Both hardened executions succeeded; all eight business fingerprints match across all four executions.
 3. Targeted history review and reviewer instructions completed; independent reproduction remains unobserved.
-4. Final documentation prepared; versioned release remains pending final approval.
+4. Final documentation prepared; versioned release awaits final commit CI, merge and tag.
 
 ## Subsequent hardening evidence
 
-Windows targeted suite: 54 passed; private regression: 17 passed; Ruff passed. Independent local Linux suite on the reconstructed hardened code snapshot: 369 passed, 96% coverage, 292.78 seconds. Both hardened cloud executions succeeded. Source admission R-01 implemented and exercised on the approved source. Targeted reachable Git history checks returned no matches. See [final acceptance](final_acceptance.md) for evidence limitations and [production readiness](production_readiness.md) for remaining enterprise gaps.
+Windows targeted suite: 54 passed; private regression: 17 passed; Ruff passed. Independent local Linux suite on the reconstructed hardened code snapshot: 369 passed, 96% coverage, 292.78 seconds. Both hardened cloud executions succeeded; the second hardened fingerprint comparison matched all eight first-hardened and prior original fingerprints. Source admission R-01 implemented and exercised on the approved source. Targeted reachable Git history checks returned no matches. See [final acceptance](final_acceptance.md) for evidence limitations and [production readiness](production_readiness.md) for remaining enterprise gaps.
