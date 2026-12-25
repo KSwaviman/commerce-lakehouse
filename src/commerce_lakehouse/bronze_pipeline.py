@@ -3,6 +3,7 @@
 import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from pathlib import Path
 from uuid import uuid4
 
 from pyspark.sql import DataFrame, SparkSession
@@ -23,7 +24,7 @@ from commerce_lakehouse.schemas import (
     SOURCE_CONTRACTS,
     SourceContract,
 )
-from commerce_lakehouse.source_validation import file_sha256
+from commerce_lakehouse.source_validation import file_sha256, verify_snapshot_manifest
 
 logger = logging.getLogger(__name__)
 
@@ -169,12 +170,15 @@ def _publish(spark: SparkSession, prepared: PreparedSource) -> BronzeFileResult:
     )
 
 
-def run_bronze(spark: SparkSession, config: PipelineConfig) -> BronzeRunResult:
+def run_bronze(
+    spark: SparkSession, config: PipelineConfig, *, manifest_path: Path | None = None,
+) -> BronzeRunResult:
     """Prevalidate every input, overwrite dedicated Delta targets, audit outcome.
 
     Publication is atomic per table, not across the whole stage. A failed stage
     must be rerun from immutable sources before downstream consumption.
     Execute serially; do not run concurrent snapshots against the same targets.
+    The assessment notebook always supplies the approved snapshot manifest.
     """
     run_id = str(uuid4())
     started_at = datetime.now(UTC)
@@ -187,6 +191,11 @@ def run_bronze(spark: SparkSession, config: PipelineConfig) -> BronzeRunResult:
     # An unavailable audit sink must prevent the run from writing business data.
     _audit_run(spark, config, run_id, "STARTED", phase, None, 0)
     try:
+        manifest = None
+        if manifest_path is not None:
+            if config.source_root is None:
+                raise IngestionError("Source root was not initialized")
+            manifest = verify_snapshot_manifest(manifest_path, config.source_root)
         for contract in SOURCE_CONTRACTS:
             current_source = contract.filename
             path = config.source_path(contract)
@@ -196,7 +205,13 @@ def run_bronze(spark: SparkSession, config: PipelineConfig) -> BronzeRunResult:
             frame = read_bronze(
                 spark, contract, path, run_id=run_id, ingested_at=started_at,
             )
-            count = inspect_bronze(frame, contract, metadata)
+            expected = manifest[contract.filename] if manifest is not None else None
+            if expected is not None and metadata.source_sha256 != expected["sha256"]:
+                raise IngestionError(f"{contract.filename}: source changed after admission")
+            count = inspect_bronze(
+                frame, contract, metadata,
+                expected_rows=expected["rows"] if expected is not None else None,
+            )
             prepared = PreparedSource(
                 contract, frame, metadata,
                 config.table("bronze", contract.bronze_table), count,
@@ -204,6 +219,10 @@ def run_bronze(spark: SparkSession, config: PipelineConfig) -> BronzeRunResult:
             _check_target(spark, prepared)
             prepared_sources.append(prepared)
 
+        if manifest_path is not None:
+            # Detect changes during preparation, before the first overwrite.
+            # This remains a best-effort check, not snapshot isolation.
+            verify_snapshot_manifest(manifest_path, config.source_root)
         phase = "publish"
         for prepared in prepared_sources:
             current_source = prepared.contract.filename
