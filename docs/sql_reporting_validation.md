@@ -79,3 +79,18 @@ GitHub Actions on the GREEN commit. The cloud integration notebook and
 lineage checks are a separate delivery; AC-09 is not yet cloud-accepted.
 Customer-level outputs must remain in the authorized workspace; do not
 commit source data, identity-bearing test output or notebook exports.
+
+## Windows GREEN acceptance (25 December 2026)
+
+Reported terminal output for commit `dbe06e9`:
+
+- Full suite: 326 passed in 1883.38 seconds; 95% package line coverage.
+- SQL reporting module: 96% line coverage (45 statements, 2 uncovered).
+- Private regression: 17 passed in 126.55 seconds; independently verified
+  all four business-report group distributions and exact profit values.
+- Ruff passed; GitHub Actions passed as reported by the user.
+
+The GREEN milestone is accepted locally. The new read-only cloud adapter and
+notebook are a subsequent increment; see [SQL cloud runbook](sql_cloud_runbook.md).
+AC-09 cloud acceptance remains pending until actual Databricks results
+and a matching repeat-run fingerprint are recorded.
